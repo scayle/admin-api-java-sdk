@@ -31,6 +31,12 @@ public class OrderShipping extends AbstractModel  {
         this.carrierGroup = value;
     }
     /**
+    * Identifier of the delivery option the customer chose. Omitted when the order has no delivery option recorded, including an order placed on the fallback option.
+    */
+    @SerializedName("deliveryOptionId")
+    String deliveryOptionId;
+
+    /**
     * 
     */
     @SerializedName("deliveredOn")

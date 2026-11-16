@@ -109,6 +109,12 @@ public class OrderItem extends AbstractModel  {
     String status;
 
     /**
+    * Free-text reason this item was not shipped. Omitted when the item has no shipment cancellation reason.
+    */
+    @SerializedName("cancellationReason")
+    String cancellationReason;
+
+    /**
     * 
     */
     @SerializedName("variant")
