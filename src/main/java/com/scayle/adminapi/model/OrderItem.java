@@ -139,6 +139,14 @@ public class OrderItem extends AbstractModel  {
     OrderItemGroup itemGroup;
 
     /**
+    * Delivery item group of the chosen delivery option. Present when the order carries one, omitted otherwise.
+This is not `itemGroup`, which names a bundle of items.
+
+    */
+    @SerializedName("deliveryItemGroupId")
+    String deliveryItemGroupId;
+
+    /**
     * Reference to the campaign applied to this order
     */
     @SerializedName("campaignKey")
