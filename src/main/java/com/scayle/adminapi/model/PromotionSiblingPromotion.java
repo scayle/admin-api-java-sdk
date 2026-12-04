@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import com.scayle.adminapi.enums.PromotionSiblingPromotionLevel;
+import com.scayle.adminapi.enums.PromotionSiblingPromotionItemStackingMode;
 
 @Getter
 @Setter
@@ -32,9 +33,15 @@ public class PromotionSiblingPromotion extends AbstractModel  {
     List<String> blockList;
 
     /**
-    * The level on which promotion is applied
+    * The level on which promotion is applied. Deprecated and has no effect. Stacking mode is decided by `itemStackingMode`.
     */
     @SerializedName("level")
     PromotionSiblingPromotionLevel level;
+
+    /**
+    * How many promotions can apply to the same item. The Promotion Engine uses `multiple` when this field is omitted.
+    */
+    @SerializedName("itemStackingMode")
+    PromotionSiblingPromotionItemStackingMode itemStackingMode = PromotionSiblingPromotionItemStackingMode.VALUE_MULTIPLE;
 
 }
