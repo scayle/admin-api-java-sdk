@@ -20,6 +20,8 @@ public class OrderCost extends AbstractModel  {
 
     /**
     * If the order has an external price, this field will not be included in the response payload.
+Order-level reductions never include `isEffective`; it is only returned on item-level reductions (`OrderItemPrice.appliedReductions`).
+
     */
     @SerializedName("appliedReductions")
     List<OrderReduction> appliedReductions;

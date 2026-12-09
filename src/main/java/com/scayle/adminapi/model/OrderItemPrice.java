@@ -14,9 +14,11 @@ import lombok.Setter;
 public class OrderItemPrice extends AbstractModel  {
     /**
     * If the order has an external price, this field will not be included in the response payload.
+Item-level reductions may include `isEffective`.
+
     */
     @SerializedName("appliedReductions")
-    Object appliedReductions;
+    List<OrderReduction> appliedReductions;
 
     /**
     * If the order has an external price, this field will not be included in the response payload.

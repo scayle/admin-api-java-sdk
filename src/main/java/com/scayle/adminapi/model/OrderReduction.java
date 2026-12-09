@@ -48,4 +48,17 @@ public class OrderReduction extends AbstractModel  {
     @SerializedName("displayName")
     String displayName;
 
+    /**
+    * Whether this reduction is eligible to be advertised under the strict LPL30D rule.
+When false, sale/campaign presentation should be suppressed for this reduction;
+the underlying price data is unchanged.
+
+**Only returned for item-level reductions** (`items[].price.appliedReductions`, see `OrderItemPrice`),
+and may be omitted there when not available.
+**Never returned for order-level reductions** (`cost.appliedReductions`, see `OrderCost`).
+
+    */
+    @SerializedName("isEffective")
+    Boolean isEffective;
+
 }
