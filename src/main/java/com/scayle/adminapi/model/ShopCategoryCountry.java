@@ -121,4 +121,21 @@ Overrides are accepted only when `smartSortingKey` or `customSortingKey` is also
     @SerializedName("seo")
     Object seo;
 
+    /**
+    * SEO filter conditions of the shop category in this shop country: filter combinations, each with its own SEO texts.
+Returned on shop category reads when `with=countries.seoFilterConditions` is set, and on shop category country reads when `with=seoFilterConditions` is set.
+On write, omit the property or send `null` to leave the stored conditions unchanged, send an empty array to remove them, or send items to replace the full list.
+A write of `seo` never changes the conditions, and a write of the conditions never changes `seo`.
+At most 100 conditions are accepted per shop category and shop country.
+
+    */
+    @SerializedName("seoFilterConditions")
+    List<ShopCategoryCountrySeoFilterCondition> seoFilterConditions;
+
+    public void setSeoFilterConditions(List<ShopCategoryCountrySeoFilterCondition> value) {
+        if (value == null) {
+            this.setNull("seoFilterConditions");
+        }
+        this.seoFilterConditions = value;
+    }
 }
