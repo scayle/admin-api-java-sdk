@@ -22,7 +22,9 @@ public class Promotion extends AbstractModel  {
     String id;
 
     /**
-    * Promotion version
+    * Promotion version. Returned on read and save.
+On update, send the version you read. Omit it to save as today.
+
     */
     @SerializedName("version")
     String version;
@@ -76,10 +78,26 @@ public class Promotion extends AbstractModel  {
     PromotionShopCountryId shopCountryIds;
 
     /**
-    * Sibling promotions allow/block other promotions from being used together with this one
+    * 
     */
     @SerializedName("siblingPromotions")
     PromotionSiblingPromotion siblingPromotions;
+
+    /**
+    * Other promotions this save changed. Omitted when the save changed none.
+A read omits this list.
+
+    */
+    @SerializedName("changedPromotions")
+    List<PromotionChangedPromotion> changedPromotions;
+
+    /**
+    * Promotions that still block the saved promotion. Omitted when none do.
+An empty list means the saved promotion is not combinable. A read omits this list.
+
+    */
+    @SerializedName("blockingPromotions")
+    List<PromotionBlockingPromotion> blockingPromotions;
 
     /**
     * Audiences allow/block list. Use it to restrict promotions to specific customer groups
