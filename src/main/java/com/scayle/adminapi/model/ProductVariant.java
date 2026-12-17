@@ -79,6 +79,6 @@ Empty arrays are allowed in responses.
 
     */
     @SerializedName("relatedVariants")
-    Object relatedVariants;
+    List<RelatedProductVariant> relatedVariants;
 
 }

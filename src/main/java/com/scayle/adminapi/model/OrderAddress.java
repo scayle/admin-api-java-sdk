@@ -16,7 +16,7 @@ public class OrderAddress extends AbstractModel  {
     * 
     */
     @SerializedName("billing")
-    Object billing;
+    CustomerAddress billing;
 
     /**
     * Carrier-chosen fallback if the parcel cannot be handed over (forward to a collection point).
@@ -30,6 +30,6 @@ Not a physical address; street, city, zipCode, recipient names, and collectionPo
     * 
     */
     @SerializedName("shipping")
-    Object shipping;
+    CustomerAddress shipping;
 
 }
